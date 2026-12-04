@@ -16,6 +16,8 @@ from llm import LLMClient, LLMUnavailable
 from rag import retrieve
 from tracing import estimate_cost_usd, init_langfuse, init_tracing
 
+from contextlib import nullcontext
+
 PROMPT_VERSION = os.environ.get("PROMPT_VERSION", "v1")
 
 app = FastAPI(title="rag-llm-observability", version="0.1.0")
@@ -58,8 +60,16 @@ def health():
 @app.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest):
     started = time.monotonic()
-    trace = langfuse.trace(name="rag-ask", input=req.question) if langfuse else None
-    with tracer.start_as_current_span("rag.ask") as span:
+    # Langfuse v3+ (OTel-native): root span; trace input/output
+    # diturunkan otomatis dari span ini.
+    obs = (
+        langfuse.start_as_current_observation(
+            as_type="span", name="rag-ask", input=req.question
+        )
+        if langfuse
+        else nullcontext(None)
+    )
+    with obs as lf_span, tracer.start_as_current_span("rag.ask") as span:
         span.set_attribute("prompt.version", PROMPT_VERSION)
         span.set_attribute("rag.top_k", req.top_k)
 
@@ -70,8 +80,8 @@ def ask(req: AskRequest):
         try:
             result = llm.generate(prompt)
         except LLMUnavailable as exc:
-            if trace:
-                trace.update(output=f"LLM unavailable: {exc}")
+            if lf_span:
+                lf_span.update(output=f"LLM unavailable: {exc}")
             raise
 
         usage = result.usage
@@ -83,8 +93,8 @@ def ask(req: AskRequest):
         span.set_attribute("llm.cost_usd", cost)
         span.set_attribute("llm.latency_ms", latency_ms)
 
-        if trace:
-            trace.update(
+        if lf_span:
+            lf_span.update(
                 output=result.text,
                 metadata={
                     "prompt_version": PROMPT_VERSION,

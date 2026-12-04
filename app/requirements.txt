@@ -5,7 +5,7 @@ pydantic>=2.9
 openai>=1.50
 google-generativeai>=0.8
 # Observability
-langfuse>=2.60
+langfuse>3
 opentelemetry-sdk>=1.28
 opentelemetry-exporter-otlp-proto-http>=1.28
 # Retrieval (Minggu 1: ingest pgvector)

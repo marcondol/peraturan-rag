@@ -1,0 +1,86 @@
+{
+  "model": "nvidia/nvidia/nemotron-3.5-embed-8b",
+  "model_echoed_by_router": "nvidia/nemotron-3.5-embed-8b",
+  "dimension": 4096,
+  "input_type": "passage",
+  "chunk_chars": 1200,
+  "chunk_overlap": 150,
+  "batch_size": 32,
+  "total_chunks": 3201,
+  "files": {
+    "perbpk-1-2017-spkn": {
+      "source": "perbpk-1-2017-spkn.txt",
+      "chunks": 162
+    },
+    "perpres-12-2021-perubahan": {
+      "source": "perpres-12-2021-perubahan.txt",
+      "chunks": 82
+    },
+    "perpres-16-2018": {
+      "source": "perpres-16-2018.txt",
+      "chunks": 152
+    },
+    "pmk-107-2024-perubahan": {
+      "source": "pmk-107-2024-perubahan.txt",
+      "chunks": 225
+    },
+    "pmk-113-2012-perjadin": {
+      "source": "pmk-113-2012-perjadin.txt",
+      "chunks": 93
+    },
+    "pmk-119-2023-perubahan-perjadin": {
+      "source": "pmk-119-2023-perubahan-perjadin.txt",
+      "chunks": 29
+    },
+    "pmk-32-2025-sbm-2026": {
+      "source": "pmk-32-2025-sbm-2026.txt",
+      "chunks": 426
+    },
+    "pmk-41-2026-perubahan-kedua": {
+      "source": "pmk-41-2026-perubahan-kedua.txt",
+      "chunks": 177
+    },
+    "pmk-62-2023-perencanaan-pelaksanaan-akuntansi": {
+      "source": "pmk-62-2023-perencanaan-pelaksanaan-akuntansi.txt",
+      "chunks": 483
+    },
+    "pp-45-2013-apbn": {
+      "source": "pp-45-2013-apbn.txt",
+      "chunks": 126
+    },
+    "pp-50-2018-perubahan-apbn": {
+      "source": "pp-50-2018-perubahan-apbn.txt",
+      "chunks": 47
+    },
+    "pp-60-2008-spip": {
+      "source": "pp-60-2008-spip.txt",
+      "chunks": 32
+    },
+    "pp-71-2010-sap": {
+      "source": "pp-71-2010-sap.txt",
+      "chunks": 983
+    },
+    "pp-8-2006-pelaporan": {
+      "source": "pp-8-2006-pelaporan.txt",
+      "chunks": 28
+    },
+    "uu-1-2004": {
+      "source": "uu-1-2004.txt",
+      "chunks": 55
+    },
+    "uu-15-2004": {
+      "source": "uu-15-2004.txt",
+      "chunks": 17
+    },
+    "uu-15-2006-bpk": {
+      "source": "uu-15-2006-bpk.txt",
+      "chunks": 29
+    },
+    "uu-17-2003": {
+      "source": "uu-17-2003.txt",
+      "chunks": 55
+    }
+  },
+  "prepared_at_wib": "2026-11-27 18:54:08",
+  "prepared_at_utc": "2026-11-27T11:54:08Z"
+}
